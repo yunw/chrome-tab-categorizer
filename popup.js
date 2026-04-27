@@ -326,10 +326,8 @@ function generateStartPageHTML() {
       border-radius: 12px;
       padding: 24px;
       box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-      aspect-ratio: 1;
       display: flex;
       flex-direction: column;
-      min-height: 300px;
     }
     
     .category:hover {

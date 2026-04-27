@@ -15,7 +15,7 @@ async function getAllTabs() {
   
   windows.forEach(window => {
     window.tabs.forEach(tab => {
-      if (tab.url && !tab.url.startsWith('chrome://')) {
+      if (tab.url && !tab.url.startsWith('chrome://') && !tab.url.includes('chrome-start-page.html') && tab.title !== 'My Chrome Tabs') {
         allTabs.push({
           id: tab.id,
           url: tab.url,

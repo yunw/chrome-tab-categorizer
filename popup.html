@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 400px;
+      min-height: 500px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      margin: 0;
+      padding: 16px;
+      background: #f5f5f5;
+    }
+    
+    h1 {
+      font-size: 18px;
+      margin: 0 0 16px 0;
+      color: #333;
+    }
+    
+    .button-group {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    
+    button {
+      flex: 1;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+    
+    .btn-primary {
+      background: #4285f4;
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      background: #3367d6;
+    }
+    
+    .btn-secondary {
+      background: white;
+      color: #333;
+      border: 1px solid #ddd;
+    }
+    
+    .btn-secondary:hover {
+      background: #f8f8f8;
+    }
+    
+    .status {
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      display: none;
+    }
+    
+    .status.success {
+      background: #e8f5e9;
+      color: #2e7d32;
+      display: block;
+    }
+    
+    .status.error {
+      background: #ffebee;
+      color: #c62828;
+      display: block;
+    }
+    
+    .status.loading {
+      background: #e3f2fd;
+      color: #1976d2;
+      display: block;
+    }
+    
+    .categories-container {
+      display: none;
+    }
+    
+    .categories-container.active {
+      display: block;
+    }
+    
+    .category {
+      background: white;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    
+    .category-name {
+      flex: 1;
+      padding: 6px 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    
+    .category-tabs {
+      max-height: 200px;
+      overflow-y: auto;
+    }
+    
+    .tab-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px;
+      border-radius: 4px;
+      cursor: move;
+    }
+    
+    .tab-item:hover {
+      background: #f5f5f5;
+    }
+    
+    .tab-item img {
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+    }
+    
+    .tab-item .tab-title {
+      flex: 1;
+      font-size: 12px;
+      color: #333;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    
+    .tab-item .tab-url {
+      font-size: 10px;
+      color: #999;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    
+    .add-category {
+      background: white;
+      border: 2px dashed #ddd;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+      text-align: center;
+      cursor: pointer;
+      color: #666;
+      font-size: 14px;
+    }
+    
+    .add-category:hover {
+      border-color: #4285f4;
+      color: #4285f4;
+    }
+    
+    .export-section {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid #ddd;
+    }
+    
+    .uncategorized {
+      background: #fff3e0;
+    }
+  </style>
+</head>
+<body>
+  <h1>📑 Tab Categorizer</h1>
+  
+  <div class="button-group">
+    <button id="loadTabs" class="btn-primary">Load Tabs</button>
+    <button id="autoCategorize" class="btn-secondary">Auto Categorize</button>
+  </div>
+  
+  <div id="status" class="status"></div>
+  
+  <div id="categoriesContainer" class="categories-container">
+    <div id="categoriesList"></div>
+    <div id="addCategory" class="add-category">+ Add Category</div>
+    
+    <div class="export-section">
+      <button id="exportStartPage" class="btn-primary" style="width: 100%">Generate Start Page</button>
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>

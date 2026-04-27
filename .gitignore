@@ -1,0 +1,22 @@
+# Package files
+*.zip
+temp_package/
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+.windsurf/
+
+# Node (if using npm for future development)
+node_modules/
+package-lock.json
+
+# local readme
+README_LOCAL.md
+CONTRIBUTING.md
+GIT*
+PUBLISH*
+STORE*

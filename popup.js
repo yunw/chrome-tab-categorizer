@@ -3,6 +3,10 @@
 let allTabs = [];
 let categories = [];
 
+function isExcludedTab(tab) {
+  return !tab || tab.title === 'My Chrome Tabs' || tab.url.includes('chrome-start-page.html');
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('loadTabs').addEventListener('click', loadTabs);
   document.getElementById('autoCategorize').addEventListener('click', autoCategorize);
@@ -160,7 +164,7 @@ function renderCategories() {
     
     category.tabs.forEach(tabId => {
       const tab = allTabs.find(t => t.id === tabId);
-      if (tab) {
+      if (tab && !isExcludedTab(tab)) {
         const tabItem = document.createElement('div');
         tabItem.className = 'tab-item';
         tabItem.draggable = true;
@@ -266,7 +270,7 @@ function generateStartPageHTML() {
     if (category.tabs.length > 0) {
       const tabsHTML = category.tabs.map(tabId => {
         const tab = allTabs.find(t => t.id === tabId);
-        if (tab) {
+        if (tab && !isExcludedTab(tab)) {
           return `
             <a href="${tab.url}" class="tab-link" title="${tab.title}">
               <img src="${tab.favIconUrl || ''}" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><rect fill=%22%23ccc%22 width=%2216%22 height=%2216%22/></svg>'" alt="">

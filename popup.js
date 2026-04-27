@@ -158,9 +158,6 @@ function renderCategories() {
     const tabsContainer = document.createElement('div');
     tabsContainer.className = 'category-tabs';
     
-    const tabsGrid = document.createElement('div');
-    tabsGrid.className = 'tabs-grid';
-    
     category.tabs.forEach(tabId => {
       const tab = allTabs.find(t => t.id === tabId);
       if (tab) {
@@ -193,11 +190,9 @@ function renderCategories() {
           e.dataTransfer.setData('text/plain', JSON.stringify({ tabId, fromCategoryIndex: categoryIndex }));
         });
         
-        tabsGrid.appendChild(tabItem);
+        tabsContainer.appendChild(tabItem);
       }
     });
-    
-    tabsContainer.appendChild(tabsGrid);
     
     // Allow dropping tabs into this category
     tabsContainer.addEventListener('dragover', (e) => {
@@ -295,6 +290,8 @@ function generateStartPageHTML() {
     }
   });
   
+  categoriesHTML = `<div class="categories-grid">${categoriesHTML}</div>`;
+  
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -336,12 +333,25 @@ function generateStartPageHTML() {
       font-size: 14px;
     }
     
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    
     .category {
       background: white;
       border-radius: 12px;
       padding: 24px;
-      margin-bottom: 24px;
       box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      aspect-ratio: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 300px;
+    }
+    
+    .category:hover {
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
     }
     
     .category-title {
@@ -350,53 +360,45 @@ function generateStartPageHTML() {
       margin-bottom: 16px;
       padding-bottom: 12px;
       border-bottom: 2px solid #f0f0f0;
+      flex-shrink: 0;
     }
     
     .tabs-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
     }
     
     .tab-link {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 12px;
-      padding: 20px 12px;
+      gap: 10px;
+      padding: 12px;
       background: #f8f9fa;
-      border-radius: 12px;
+      border-radius: 8px;
       text-decoration: none;
       color: #333;
       transition: all 0.2s;
-      text-align: center;
-      aspect-ratio: 1;
     }
     
     .tab-link:hover {
       background: #e9ecef;
-      transform: translateY(-4px);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      transform: translateY(-2px);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     }
     
     .tab-link img {
-      width: 48px;
-      height: 48px;
-      border-radius: 8px;
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
       flex-shrink: 0;
     }
     
     .tab-title {
-      font-size: 12px;
-      font-weight: 500;
-      line-height: 1.3;
+      font-size: 13px;
+      white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      line-clamp: 2;
-      -webkit-box-orient: vertical;
-      max-height: 2.6em;
     }
     
     @media (max-width: 768px) {

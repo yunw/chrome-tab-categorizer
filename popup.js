@@ -158,6 +158,9 @@ function renderCategories() {
     const tabsContainer = document.createElement('div');
     tabsContainer.className = 'category-tabs';
     
+    const tabsGrid = document.createElement('div');
+    tabsGrid.className = 'tabs-grid';
+    
     category.tabs.forEach(tabId => {
       const tab = allTabs.find(t => t.id === tabId);
       if (tab) {
@@ -190,9 +193,11 @@ function renderCategories() {
           e.dataTransfer.setData('text/plain', JSON.stringify({ tabId, fromCategoryIndex: categoryIndex }));
         });
         
-        tabsContainer.appendChild(tabItem);
+        tabsGrid.appendChild(tabItem);
       }
     });
+    
+    tabsContainer.appendChild(tabsGrid);
     
     // Allow dropping tabs into this category
     tabsContainer.addEventListener('dragover', (e) => {

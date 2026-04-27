@@ -354,40 +354,49 @@ function generateStartPageHTML() {
     
     .tabs-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 16px;
     }
     
     .tab-link {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 10px;
-      padding: 12px;
+      gap: 12px;
+      padding: 20px 12px;
       background: #f8f9fa;
-      border-radius: 8px;
+      border-radius: 12px;
       text-decoration: none;
       color: #333;
       transition: all 0.2s;
+      text-align: center;
+      aspect-ratio: 1;
     }
     
     .tab-link:hover {
       background: #e9ecef;
-      transform: translateY(-2px);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      transform: translateY(-4px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     }
     
     .tab-link img {
-      width: 20px;
-      height: 20px;
-      border-radius: 4px;
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
       flex-shrink: 0;
     }
     
     .tab-title {
-      font-size: 13px;
-      white-space: nowrap;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.3;
       overflow: hidden;
       text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      max-height: 2.6em;
     }
     
     @media (max-width: 768px) {

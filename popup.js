@@ -261,8 +261,6 @@ function exportStartPage() {
 }
 
 function generateStartPageHTML() {
-  const timestamp = new Date().toLocaleString();
-  
   let categoriesHTML = '';
   categories.forEach(category => {
     if (category.tabs.length > 0) {
@@ -315,22 +313,6 @@ function generateStartPageHTML() {
     .container {
       max-width: 1200px;
       margin: 0 auto;
-    }
-    
-    .header {
-      text-align: center;
-      color: white;
-      margin-bottom: 40px;
-    }
-    
-    .header h1 {
-      font-size: 32px;
-      margin-bottom: 8px;
-    }
-    
-    .header p {
-      opacity: 0.9;
-      font-size: 14px;
     }
     
     .categories-grid {
@@ -410,11 +392,6 @@ function generateStartPageHTML() {
 </head>
 <body>
   <div class="container">
-    <div class="header">
-      <h1>📑 My Chrome Tabs</h1>
-      <p>Last updated: ${timestamp}</p>
-    </div>
-    
     ${categoriesHTML}
   </div>
 </body>
